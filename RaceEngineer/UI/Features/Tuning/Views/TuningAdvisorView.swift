@@ -18,7 +18,10 @@ public struct TuningAdvisorView: View {
 
         let fallbackModel = TuningAdvisorViewModel(
             liveVoiceClient: liveVoiceClient,
-            liveAudioBridge: GeminiLiveAudioBridge(),
+            liveAudioBridge: VoiceAudioBridge(
+                inputSampleRate: GeminiLiveAudioFormat.inputSampleRate,
+                outputSampleRate: GeminiLiveAudioFormat.outputSampleRate
+            ),
             credentialDebugMessage: liveVoiceClient == nil
                 ? "Voice proxy is not configured for this build."
                 : nil

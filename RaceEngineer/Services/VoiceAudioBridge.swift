@@ -3,7 +3,7 @@ import Foundation
 import Observation
 import OSLog
 
-enum GeminiLiveAudioBridgeError: Error, LocalizedError {
+enum VoiceAudioBridgeError: Error, LocalizedError {
     case microphonePermissionDenied
     case microphoneInputUnavailable
     case unsupportedAudioFormat
@@ -11,7 +11,7 @@ enum GeminiLiveAudioBridgeError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .microphonePermissionDenied:
-            return "Microphone permission is required for Gemini Live."
+            return "Microphone permission is required for voice input."
         case .microphoneInputUnavailable:
             return "No microphone input is available. Check your audio input and microphone permission."
         case .unsupportedAudioFormat:
@@ -22,24 +22,29 @@ enum GeminiLiveAudioBridgeError: Error, LocalizedError {
 
 @MainActor
 @Observable
-final class GeminiLiveAudioBridge {
+final class VoiceAudioBridge {
     private let logger = Logger(subsystem: "com.raceengineer", category: "VoiceAudio")
     private let audioSession = AVAudioSession.sharedInstance()
     private let audioEngine = AVAudioEngine()
     private let playerNode = AVAudioPlayerNode()
-    private let geminiInputFormat = AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1)
-    private let playbackFormat = AVAudioFormat(standardFormatWithSampleRate: 24_000, channels: 1)
+    private let inputPCMFormat: AVAudioFormat?
+    private let outputPCMFormat: AVAudioFormat?
     private var isTapInstalled = false
     private var isPlayerAttached = false
     private var isPlayerConnected = false
 
+    init(inputSampleRate: Double, outputSampleRate: Double) {
+        inputPCMFormat = AVAudioFormat(standardFormatWithSampleRate: inputSampleRate, channels: 1)
+        outputPCMFormat = AVAudioFormat(standardFormatWithSampleRate: outputSampleRate, channels: 1)
+    }
+
     func startCapture(onFrame: @escaping @Sendable (Data) -> Void) async throws {
         guard !isTapInstalled else { return }
         guard await requestMicrophonePermission() else {
-            throw GeminiLiveAudioBridgeError.microphonePermissionDenied
+            throw VoiceAudioBridgeError.microphonePermissionDenied
         }
-        guard let geminiInputFormat else {
-            throw GeminiLiveAudioBridgeError.unsupportedAudioFormat
+        guard let inputPCMFormat else {
+            throw VoiceAudioBridgeError.unsupportedAudioFormat
         }
 
         try audioSession.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker, .allowBluetooth])
@@ -50,19 +55,19 @@ final class GeminiLiveAudioBridge {
         guard hardwareFormat.sampleRate > 0,
               hardwareFormat.channelCount > 0 else {
             logger.error("Microphone input unavailable; sample rate: \(hardwareFormat.sampleRate, privacy: .public), channels: \(hardwareFormat.channelCount, privacy: .public), input available: \(self.audioSession.isInputAvailable, privacy: .public)")
-            throw GeminiLiveAudioBridgeError.microphoneInputUnavailable
+            throw VoiceAudioBridgeError.microphoneInputUnavailable
         }
-        guard let converter = AVAudioConverter(from: hardwareFormat, to: geminiInputFormat) else {
+        guard let converter = AVAudioConverter(from: hardwareFormat, to: inputPCMFormat) else {
             logger.error("Microphone format conversion unavailable; sample rate: \(hardwareFormat.sampleRate, privacy: .public), channels: \(hardwareFormat.channelCount, privacy: .public), sample format: \(hardwareFormat.commonFormat.rawValue, privacy: .public)")
-            throw GeminiLiveAudioBridgeError.unsupportedAudioFormat
+            throw VoiceAudioBridgeError.unsupportedAudioFormat
         }
 
         inputNode.installTap(onBus: 0, bufferSize: 1_024, format: nil) { buffer, _ in
             let frameCapacity = AVAudioFrameCount(
-                Double(buffer.frameLength) * geminiInputFormat.sampleRate / hardwareFormat.sampleRate
+                Double(buffer.frameLength) * inputPCMFormat.sampleRate / hardwareFormat.sampleRate
             ) + 1
             guard let convertedBuffer = AVAudioPCMBuffer(
-                pcmFormat: geminiInputFormat,
+                pcmFormat: inputPCMFormat,
                 frameCapacity: frameCapacity
             ) else {
                 return
@@ -109,7 +114,7 @@ final class GeminiLiveAudioBridge {
 
     func enqueueOutputAudio(_ audio: Data) {
         guard !audio.isEmpty, audio.count.isMultiple(of: MemoryLayout<Int16>.size),
-              let playbackFormat else {
+              let outputPCMFormat else {
             return
         }
 
@@ -120,7 +125,7 @@ final class GeminiLiveAudioBridge {
         }
 
         let frameCount = AVAudioFrameCount(audio.count / MemoryLayout<Int16>.size)
-        guard let buffer = AVAudioPCMBuffer(pcmFormat: playbackFormat, frameCapacity: frameCount),
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: outputPCMFormat, frameCapacity: frameCount),
               let targetSamples = buffer.floatChannelData?[0] else {
             return
         }
@@ -150,8 +155,8 @@ final class GeminiLiveAudioBridge {
     }
 
     private func prepareOutputIfNeeded(activateSession: Bool) throws {
-        guard let playbackFormat else {
-            throw GeminiLiveAudioBridgeError.unsupportedAudioFormat
+        guard let outputPCMFormat else {
+            throw VoiceAudioBridgeError.unsupportedAudioFormat
         }
 
         if activateSession {
@@ -165,7 +170,7 @@ final class GeminiLiveAudioBridge {
         }
 
         if !isPlayerConnected {
-            audioEngine.connect(playerNode, to: audioEngine.mainMixerNode, format: playbackFormat)
+            audioEngine.connect(playerNode, to: audioEngine.mainMixerNode, format: outputPCMFormat)
             isPlayerConnected = true
         }
 

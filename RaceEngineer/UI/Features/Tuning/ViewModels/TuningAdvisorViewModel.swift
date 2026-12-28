@@ -33,7 +33,7 @@ public final class TuningAdvisorViewModel {
     private let responseSynthesizer: SpeechResponseSynthesizer
     private let responseFormatter: TuningResponseFormatter
     private let liveVoiceClient: (any RealtimeVoiceClient)?
-    private let liveAudioBridge: GeminiLiveAudioBridge?
+    private let liveAudioBridge: VoiceAudioBridge?
     private var evidenceTask: Task<Void, Never>?
     private var analysisTask: Task<Void, Never>?
     private var transcriptTask: Task<Void, Never>?
@@ -50,7 +50,7 @@ public final class TuningAdvisorViewModel {
         responseSynthesizer: SpeechResponseSynthesizer? = nil,
         responseFormatter: TuningResponseFormatter = TuningResponseFormatter(),
         liveVoiceClient: (any RealtimeVoiceClient)? = nil,
-        liveAudioBridge: GeminiLiveAudioBridge? = nil,
+        liveAudioBridge: VoiceAudioBridge? = nil,
         setupSnapshot: SettingsCatalogModel = SettingsCatalogModel(values: [:]),
         credentialDebugMessage: String? = nil
     ) {

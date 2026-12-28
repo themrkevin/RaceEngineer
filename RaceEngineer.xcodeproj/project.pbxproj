@@ -16,7 +16,8 @@
 		A10000000000000000000007 /* TuningAdvisorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001A /* TuningAdvisorView.swift */; };
 		A10000000000000000000008 /* KeychainCredentialProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001C /* KeychainCredentialProvider.swift */; };
 		A20000000000000000000001 /* AppCompositionRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* AppCompositionRoot.swift */; };
-		A30000000000000000000001 /* GeminiLiveAudioBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000002 /* GeminiLiveAudioBridge.swift */; };
+		A30000000000000000000001 /* VoiceAudioBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000002 /* VoiceAudioBridge.swift */; };
+		A30000000000000000000005 /* GeminiLiveAudioFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000004 /* GeminiLiveAudioFormat.swift */; };
 		A20000000000000000000002 /* RaceEngineerAIShared in Frameworks */ = {isa = PBXBuildFile; productRef = A20000000000000000000006 /* RaceEngineerAIShared */; };
 		A20000000000000000000003 /* RaceEngineerAIProvidersGemini in Frameworks */ = {isa = PBXBuildFile; productRef = A20000000000000000000007 /* RaceEngineerAIProvidersGemini */; };
 		E0757B62302E4BBF000238C7 /* RaceEngineerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0757B61302E4BBF000238C7 /* RaceEngineerApp.swift */; };
@@ -71,7 +72,8 @@
 		A1000000000000000000001A /* TuningAdvisorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TuningAdvisorView.swift; sourceTree = "<group>"; };
 		A1000000000000000000001C /* KeychainCredentialProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainCredentialProvider.swift; sourceTree = "<group>"; };
 		A20000000000000000000004 /* AppCompositionRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCompositionRoot.swift; sourceTree = "<group>"; };
-		A30000000000000000000002 /* GeminiLiveAudioBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiLiveAudioBridge.swift; sourceTree = "<group>"; };
+		A30000000000000000000002 /* VoiceAudioBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAudioBridge.swift; sourceTree = "<group>"; };
+		A30000000000000000000004 /* GeminiLiveAudioFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiLiveAudioFormat.swift; sourceTree = "<group>"; };
 		E0757B5E302E4BBF000238C7 /* RaceEngineer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RaceEngineer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E0757B61302E4BBF000238C7 /* RaceEngineerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceEngineerApp.swift; sourceTree = "<group>"; };
 		E0757B65302E4BC2000238C7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -138,7 +140,8 @@
 				A10000000000000000000018 /* SpeechResponseSynthesizer.swift */,
 				A1000000000000000000001C /* KeychainCredentialProvider.swift */,
 				A20000000000000000000004 /* AppCompositionRoot.swift */,
-				A30000000000000000000002 /* GeminiLiveAudioBridge.swift */,
+				A30000000000000000000002 /* VoiceAudioBridge.swift */,
+				A30000000000000000000004 /* GeminiLiveAudioFormat.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -513,7 +516,8 @@
 				A10000000000000000000005 /* SpeechResponseSynthesizer.swift in Sources */,
 				A10000000000000000000008 /* KeychainCredentialProvider.swift in Sources */,
 				A20000000000000000000001 /* AppCompositionRoot.swift in Sources */,
-				A30000000000000000000001 /* GeminiLiveAudioBridge.swift in Sources */,
+				A30000000000000000000001 /* VoiceAudioBridge.swift in Sources */,
+				A30000000000000000000005 /* GeminiLiveAudioFormat.swift in Sources */,
 				A10000000000000000000006 /* TuningResponseFormatter.swift in Sources */,
 				A10000000000000000000007 /* TuningAdvisorView.swift in Sources */,
 			);

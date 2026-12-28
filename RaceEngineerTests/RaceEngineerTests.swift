@@ -105,7 +105,7 @@ final class RaceEngineerTests: XCTestCase {
 
     func testMicrophoneInputUnavailableHasActionableDescription() {
         XCTAssertEqual(
-            GeminiLiveAudioBridgeError.microphoneInputUnavailable.localizedDescription,
+            VoiceAudioBridgeError.microphoneInputUnavailable.localizedDescription,
             "No microphone input is available. Check your audio input and microphone permission."
         )
     }
