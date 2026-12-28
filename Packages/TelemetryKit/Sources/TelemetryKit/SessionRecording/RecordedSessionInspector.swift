@@ -117,6 +117,18 @@ public struct RecordedSessionInspection: Sendable, Equatable {
     }
 }
 
+public struct RecordedSessionPackets: Sendable {
+    public let fileURL: URL
+    public let header: RaceFileHeader
+    public let packets: [TelemetryPacket]
+
+    public init(fileURL: URL, header: RaceFileHeader, packets: [TelemetryPacket]) {
+        self.fileURL = fileURL
+        self.header = header
+        self.packets = packets
+    }
+}
+
 public enum RecordedSessionInspectionError: Error, Equatable, Sendable {
     case fileNotFound(URL)
     case invalidHeader
@@ -127,6 +139,52 @@ public enum RecordedSessionInspectionError: Error, Equatable, Sendable {
 /// Performs complete, sequential inspection of a recorded session without stream buffering.
 public struct RecordedSessionInspector: Sendable {
     public init() {}
+
+    public func loadPackets(
+        fileURL: URL,
+        progress: (@Sendable (Double) -> Void)? = nil
+    ) throws -> RecordedSessionPackets {
+        guard let handle = try? FileHandle(forReadingFrom: fileURL) else {
+            throw RecordedSessionInspectionError.fileNotFound(fileURL)
+        }
+        defer { try? handle.close() }
+
+        let header = try readHeader(from: handle)
+        let fileSize = (try? handle.seekToEnd()) ?? UInt64(RaceFileHeader.headerSize)
+        let payloadSize = fileSize - UInt64(RaceFileHeader.headerSize)
+        try handle.seek(toOffset: UInt64(RaceFileHeader.headerSize))
+
+        let packetSize = Int(header.packetSize)
+        guard payloadSize % UInt64(packetSize) == 0 else {
+            throw RecordedSessionInspectionError.truncatedFrame(
+                expected: packetSize,
+                actual: Int(payloadSize % UInt64(packetSize))
+            )
+        }
+
+        let packetCount = Int(payloadSize / UInt64(packetSize))
+        var packets: [TelemetryPacket] = []
+        packets.reserveCapacity(packetCount)
+        progress?(packetCount == 0 ? 1 : 0)
+
+        for index in 0..<packetCount {
+            guard let frame = try? handle.read(upToCount: packetSize),
+                  frame.count == packetSize else {
+                throw RecordedSessionInspectionError.truncatedFrame(
+                    expected: packetSize,
+                    actual: 0
+                )
+            }
+
+            let packet = GT7Packet(decryptedData: frame)
+            if packet.magic == 0x47375330 {
+                packets.append(packet)
+            }
+            progress?(Double(index + 1) / Double(packetCount))
+        }
+
+        return RecordedSessionPackets(fileURL: fileURL, header: header, packets: packets)
+    }
 
     public func inspect(fileURL: URL) throws -> RecordedSessionInspection {
         guard let handle = try? FileHandle(forReadingFrom: fileURL) else {
@@ -295,6 +353,21 @@ public struct RecordedSessionInspector: Sendable {
             invalidPacketCount: invalidPacketCount,
             sequenceGapCount: sequenceGapCount
         )
+    }
+
+    private func readHeader(from handle: FileHandle) throws -> RaceFileHeader {
+        guard let headerData = try? handle.read(upToCount: RaceFileHeader.headerSize),
+              headerData.count == RaceFileHeader.headerSize,
+              let header = RaceFileHeader.deserialize(from: headerData) else {
+            throw RecordedSessionInspectionError.invalidHeader
+        }
+        guard header.magic == RaceFileHeader.expectedMagic else {
+            throw RecordedSessionInspectionError.invalidHeader
+        }
+        guard header.isValid else {
+            throw RecordedSessionInspectionError.unsupportedHeader(header)
+        }
+        return header
     }
 }
 

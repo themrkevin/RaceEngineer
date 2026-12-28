@@ -18,15 +18,16 @@ public struct MockAIClient: TuningAIClient {
 
     public func generateResponse(for request: TuningRequest) async throws -> TuningResponse {
         let cornerEvidence = request.evidence.cornerEvidence
-        guard !cornerEvidence.isEmpty else { return TuningResponse(recommendations: []) }
-
-        let medianAcceleration = median(of: cornerEvidence.map(\.exitAccelerationEstimateMetersPerSecondSquared))
-        let flagged = cornerEvidence.filter { evidence in
-            evidence.exitThrottle >= highThrottleThreshold &&
-            evidence.exitAccelerationEstimateMetersPerSecondSquared < medianAcceleration * accelerationRatioThreshold
+        let flagged: [CornerEvidence]
+        if cornerEvidence.isEmpty {
+            flagged = []
+        } else {
+            let medianAcceleration = median(of: cornerEvidence.map(\.exitAccelerationEstimateMetersPerSecondSquared))
+            flagged = cornerEvidence.filter { evidence in
+                evidence.exitThrottle >= highThrottleThreshold &&
+                evidence.exitAccelerationEstimateMetersPerSecondSquared < medianAcceleration * accelerationRatioThreshold
+            }
         }
-
-        guard !flagged.isEmpty else { return TuningResponse(recommendations: []) }
 
         let evidenceReferences = flagged.map {
             EvidenceReference(
@@ -39,7 +40,7 @@ public struct MockAIClient: TuningAIClient {
         let currentFinalGear = request.setupSnapshot.values["transmission.finalGear"]?.rawValue
         let recommendation = TuningRecommendation(
             category: .accelerationDeployment,
-            confidence: min(1, Float(flagged.count) / Float(cornerEvidence.count) + 0.3),
+            confidence: cornerEvidence.isEmpty ? 0.55 : min(1, Float(flagged.count) / Float(cornerEvidence.count) + 0.3),
             proposedChanges: [
                 SetupChangeSuggestion(
                     settingPath: "transmission.finalGear",
@@ -48,11 +49,16 @@ public struct MockAIClient: TuningAIClient {
                     direction: .increase
                 )
             ],
-            rationale: "\(flagged.count) of \(cornerEvidence.count) corner exits show high throttle with below-median acceleration.",
+            rationale: flagged.isEmpty
+                ? "Based on your description, start with a small change to the final gear ratio and retest under the same conditions."
+                : "\(flagged.count) of \(cornerEvidence.count) corner exits show high throttle with below-median acceleration.",
             evidenceReferences: evidenceReferences
         )
 
-        return TuningResponse(recommendations: [recommendation])
+        let answer = flagged.isEmpty
+            ? "I recommend starting with a small final gear ratio adjustment, then retesting the same acceleration zones. Make one change at a time so we can tell whether the car responds as expected."
+            : "The telemetry supports a final gear ratio adjustment. \(recommendation.rationale) Make one small change at a time and retest the same corners."
+        return TuningResponse(answer: answer, recommendations: [recommendation])
     }
 
     private func median(of values: [Float]) -> Float {

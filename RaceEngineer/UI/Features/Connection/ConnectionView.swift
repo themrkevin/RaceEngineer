@@ -3,10 +3,15 @@ import SwiftUI
 @MainActor
 public struct ConnectionView: View {
     @State private var viewModel: TelemetryViewModel
+    @State private var credentialDebugState: AppCredentialDebugState
+    private let compositionRoot: AppCompositionRoot
     @State private var ipAddress: String = UserDefaults.standard.string(forKey: "PS5_IP") ?? "192.168.1."
 
-    public init(viewModel: TelemetryViewModel? = nil) {
+    init(viewModel: TelemetryViewModel? = nil, compositionRoot: AppCompositionRoot? = nil) {
+        let root = compositionRoot ?? AppCompositionRoot()
+        self.compositionRoot = root
         _viewModel = State(initialValue: viewModel ?? TelemetryViewModel())
+        _credentialDebugState = State(initialValue: AppCredentialDebugState(compositionRoot: root))
     }
 
     public var body: some View {
@@ -111,6 +116,30 @@ public struct ConnectionView: View {
                     .font(.subheadline)
                     .foregroundColor(TelemetryColors.mutedText)
                 }
+
+                NavigationLink {
+                    TuningAdvisorView(compositionRoot: compositionRoot)
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "waveform.and.mic")
+                        Text("Tuning Advisor")
+                    }
+                    .font(.subheadline)
+                    .foregroundColor(TelemetryColors.steering)
+                }
+
+                #if DEBUG
+                NavigationLink {
+                    DeveloperCredentialsView(credentialState: credentialDebugState)
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "key.fill")
+                        Text("Developer Credentials")
+                    }
+                    .font(.subheadline)
+                    .foregroundColor(TelemetryColors.mutedText)
+                }
+                #endif
             }
             .padding(.horizontal, 36)
 
@@ -135,4 +164,130 @@ public struct ConnectionView: View {
     ConnectionView()
         .preferredColorScheme(.dark)
 }
+
+#if DEBUG
+@MainActor
+private struct DeveloperCredentialsView: View {
+    let credentialState: AppCredentialDebugState
+    @State private var geminiAPIKey = ""
+    @State private var provisioningState: ProvisioningState?
+
+    var body: some View {
+        ZStack {
+            TelemetryColors.background
+                .ignoresSafeArea()
+
+            Form {
+                Section("Gemini") {
+                    SecureField("Gemini API key", text: $geminiAPIKey)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+
+                    HStack {
+                        Button("Save / Replace") {
+                            saveGeminiAPIKey()
+                        }
+                        .disabled(geminiAPIKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .buttonStyle(.borderedProminent)
+
+                        Spacer()
+
+                        Button("Remove", role: .destructive) {
+                            removeGeminiAPIKey()
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
+
+                Section("Status") {
+                    Label(statusText, systemImage: statusSystemImage)
+                        .foregroundStyle(statusColor)
+                }
+            }
+            .scrollContentBackground(.hidden)
+        }
+        .navigationTitle("Developer Credentials")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            credentialState.refresh()
+        }
+        .onDisappear {
+            geminiAPIKey = ""
+        }
+    }
+
+    private var statusText: String {
+        switch provisioningState {
+        case .saved:
+            return "Saved"
+        case .removed:
+            return "Removed"
+        case .unavailable:
+            return "Unavailable"
+        case nil:
+            switch credentialState.status {
+            case .available:
+                return "Configured"
+            case .missing, .empty, .unavailable:
+                return "Unavailable"
+            }
+        }
+    }
+
+    private var statusSystemImage: String {
+        switch statusText {
+        case "Configured", "Saved":
+            return "key.fill"
+        case "Removed":
+            return "trash.fill"
+        default:
+            return "key.slash.fill"
+        }
+    }
+
+    private var statusColor: Color {
+        switch statusText {
+        case "Configured", "Saved":
+            return .green
+        case "Removed":
+            return TelemetryColors.mutedText
+        default:
+            return .orange
+        }
+    }
+
+    private func saveGeminiAPIKey() {
+        do {
+            try credentialState.saveGeminiAPIKey(geminiAPIKey)
+            geminiAPIKey = ""
+            provisioningState = .saved
+        } catch {
+            provisioningState = .unavailable
+        }
+    }
+
+    private func removeGeminiAPIKey() {
+        do {
+            try credentialState.removeGeminiAPIKey()
+            geminiAPIKey = ""
+            provisioningState = .removed
+        } catch {
+            provisioningState = .unavailable
+        }
+    }
+}
+
+private enum ProvisioningState {
+    case saved
+    case removed
+    case unavailable
+}
+
+#Preview("Developer Credentials") {
+    NavigationStack {
+        DeveloperCredentialsView(credentialState: AppCredentialDebugState(compositionRoot: AppCompositionRoot()))
+    }
+    .preferredColorScheme(.dark)
+}
+#endif
 

@@ -28,6 +28,35 @@ public struct CornerEvidenceDomainTags: Sendable, Equatable, Codable {
     }
 }
 
+public enum PotentialAnomalyConfirmationStatus: String, Sendable, Equatable, Codable {
+    case candidate
+    case corroborated
+    case rejected
+    case notConfirmed
+}
+
+public struct PotentialAnomaly: Sendable, Equatable, Codable {
+    public let anomalyClass: String
+    public let confirmationStatus: PotentialAnomalyConfirmationStatus
+    public let confidence: Float
+    public let supportingVariables: [String]
+    public let reasonCodes: [String]
+
+    public init(
+        anomalyClass: String,
+        confirmationStatus: PotentialAnomalyConfirmationStatus,
+        confidence: Float,
+        supportingVariables: [String],
+        reasonCodes: [String]
+    ) {
+        self.anomalyClass = anomalyClass
+        self.confirmationStatus = confirmationStatus
+        self.confidence = confidence
+        self.supportingVariables = supportingVariables
+        self.reasonCodes = reasonCodes
+    }
+}
+
 public struct CornerEvidence: Sendable, Equatable, Codable {
     public let cornerIndex: Int
     public let lapNumber: Int
@@ -62,6 +91,7 @@ public struct CornerEvidence: Sendable, Equatable, Codable {
     public let evidenceConfidence: Float
     public let domainTags: CornerEvidenceDomainTags
     public let dataWarnings: [String]
+    public let potentialAnomalies: [PotentialAnomaly]?
 
     public init(
         cornerIndex: Int,
@@ -91,7 +121,8 @@ public struct CornerEvidence: Sendable, Equatable, Codable {
         isPossibleCorner: Bool,
         evidenceConfidence: Float,
         domainTags: CornerEvidenceDomainTags,
-        dataWarnings: [String]
+        dataWarnings: [String],
+        potentialAnomalies: [PotentialAnomaly]? = nil
     ) {
         self.cornerIndex = cornerIndex
         self.lapNumber = lapNumber
@@ -121,6 +152,7 @@ public struct CornerEvidence: Sendable, Equatable, Codable {
         self.evidenceConfidence = evidenceConfidence
         self.domainTags = domainTags
         self.dataWarnings = dataWarnings
+        self.potentialAnomalies = potentialAnomalies
     }
 }
 
@@ -215,6 +247,11 @@ public struct CornerEvidenceExtractor: Sendable {
             exitSpeedMetersPerSecond: window.exitSpeedMetersPerSecond
         )
         warnings.append(contentsOf: domainWarnings)
+        let potentialAnomalies = potentialAnomalies(
+            domainTags: domainTags,
+            evidenceConfidence: evidenceConfidence,
+            warnings: warnings
+        )
 
         return CornerEvidence(
             cornerIndex: cornerIndex,
@@ -244,7 +281,8 @@ public struct CornerEvidenceExtractor: Sendable {
             isPossibleCorner: window.isPossibleCorner,
             evidenceConfidence: evidenceConfidence,
             domainTags: domainTags,
-            dataWarnings: warnings
+            dataWarnings: warnings,
+            potentialAnomalies: potentialAnomalies
         )
     }
 
@@ -355,5 +393,31 @@ public struct CornerEvidenceExtractor: Sendable {
         if value < minimum { return minimum }
         if value > maximum { return maximum }
         return value
+    }
+
+    private func potentialAnomalies(
+        domainTags: CornerEvidenceDomainTags,
+        evidenceConfidence: Float,
+        warnings: [String]
+    ) -> [PotentialAnomaly] {
+        var candidates: [PotentialAnomaly] = []
+
+        func appendCandidate(_ anomalyClass: String, status: CornerEvidenceDomainStatus, supportingVariables: [String]) {
+            guard status == .caution else { return }
+            candidates.append(PotentialAnomaly(
+                anomalyClass: anomalyClass,
+                confirmationStatus: .candidate,
+                confidence: evidenceConfidence,
+                supportingVariables: supportingVariables,
+                reasonCodes: warnings
+            ))
+        }
+
+        appendCandidate("rideControl", status: domainTags.rideControl, supportingVariables: ["entrySpeed", "minimumSpeed", "exitSpeed", "packetWindow"])
+        appendCandidate("platformContact", status: domainTags.platformContact, supportingVariables: ["entrySpeed", "minimumSpeed", "exitSpeed", "packetWindow"])
+        appendCandidate("gripUtilization", status: domainTags.gripUtilization, supportingVariables: ["entrySpeed", "minimumSpeed", "exitSpeed", "exitThrottle", "exitAcceleration"])
+        appendCandidate("suspensionBehavior", status: domainTags.suspensionBehavior, supportingVariables: ["minimumSpeed", "exitAcceleration", "packetWindow"])
+        appendCandidate("aeroInfluence", status: domainTags.aeroInfluence, supportingVariables: ["entrySpeed", "exitSpeed"])
+        return candidates
     }
 }

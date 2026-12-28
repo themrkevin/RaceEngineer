@@ -4,18 +4,26 @@ import TelemetryKit
 
 final class EndToEndEvidenceToRecommendationTests: XCTestCase {
 
-    // MARK: - Real NSX sample (honest negative result)
+    // MARK: - Real NSX sample (evidence does not match the heuristic)
 
-    func testEndToEndPipelineOnNSXBaselineFindsNoFalseSluggishAccelerationFinding() async throws {
+    func testEndToEndPipelineOnNSXBaselineStillReturnsRecommendationWithoutFalseEvidence() async throws {
         let cornerEvidence = try loadNSXBaselineCornerEvidence()
         XCTAssertEqual(cornerEvidence.count, 22)
 
         let response = try await runPipeline(cornerEvidence: cornerEvidence, finalGearRawValue: nil)
 
-        // Full-throttle NSX corner exits in this sample all show reasonable acceleration,
-        // so the heuristic must not fabricate a sluggish-acceleration finding here.
-        XCTAssertTrue(response.recommendations.isEmpty)
+        XCTAssertFalse(response.answer.isEmpty)
+        XCTAssertEqual(response.recommendations.count, 1)
+        XCTAssertTrue(response.recommendations[0].evidenceReferences.isEmpty)
         XCTAssertTrue(EvidenceTraceValidator().validate(response, against: EvidenceBundle(cornerEvidence: cornerEvidence)))
+    }
+
+    func testEmptyEvidenceStillReturnsActionableRecommendation() async throws {
+        let response = try await runPipeline(cornerEvidence: [], finalGearRawValue: nil)
+
+        XCTAssertFalse(response.answer.isEmpty)
+        XCTAssertEqual(response.recommendations.count, 1)
+        XCTAssertTrue(response.recommendations[0].evidenceReferences.isEmpty)
     }
 
     // MARK: - Synthetic pattern (positive path)
