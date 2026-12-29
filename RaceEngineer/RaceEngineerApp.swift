@@ -8,10 +8,13 @@
 import SwiftUI
 
 @main
+@MainActor
 struct RaceEngineerApp: App {
+    private let compositionRoot = AppCompositionRoot()
+
     var body: some Scene {
         WindowGroup {
-            ConnectionView()
+            ConnectionView(compositionRoot: compositionRoot)
                 .preferredColorScheme(.dark)
         }
     }

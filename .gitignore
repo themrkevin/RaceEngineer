@@ -1,6 +1,10 @@
 # macOS System Files
 .DS_Store
 
+# Editor state and temporary files
+.vscode/
+*.swp
+
 # Swift Package Manager (SPM)
 # The build cache directory when compiling via CLI or Xcode
 .build/

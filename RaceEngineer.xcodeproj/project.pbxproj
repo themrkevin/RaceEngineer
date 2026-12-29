@@ -7,6 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A10000000000000000000001 /* AudioSpeechTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000011 /* AudioSpeechTranscriber.swift */; };
+		A10000000000000000000002 /* TelemetryEvidenceLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000012 /* TelemetryEvidenceLoader.swift */; };
+		A10000000000000000000003 /* CarPerformanceTuningKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000013 /* CarPerformanceTuningKit */; };
+		A10000000000000000000004 /* TuningAdvisorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000015 /* TuningAdvisorViewModel.swift */; };
+		A10000000000000000000005 /* SpeechResponseSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018 /* SpeechResponseSynthesizer.swift */; };
+		A10000000000000000000006 /* TuningResponseFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000019 /* TuningResponseFormatter.swift */; };
+		A10000000000000000000007 /* TuningAdvisorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001A /* TuningAdvisorView.swift */; };
+		A10000000000000000000008 /* KeychainCredentialProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001C /* KeychainCredentialProvider.swift */; };
+		A20000000000000000000001 /* AppCompositionRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* AppCompositionRoot.swift */; };
+		A30000000000000000000001 /* VoiceAudioBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000002 /* VoiceAudioBridge.swift */; };
+		A30000000000000000000005 /* GeminiLiveAudioFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000004 /* GeminiLiveAudioFormat.swift */; };
+		A20000000000000000000002 /* RaceEngineerAIShared in Frameworks */ = {isa = PBXBuildFile; productRef = A20000000000000000000006 /* RaceEngineerAIShared */; };
+		A20000000000000000000003 /* RaceEngineerAIProvidersGemini in Frameworks */ = {isa = PBXBuildFile; productRef = A20000000000000000000007 /* RaceEngineerAIProvidersGemini */; };
 		E0757B62302E4BBF000238C7 /* RaceEngineerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0757B61302E4BBF000238C7 /* RaceEngineerApp.swift */; };
 		E0757B66302E4BC2000238C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E0757B65302E4BC2000238C7 /* Assets.xcassets */; };
 		E0757B69302E4BC2000238C7 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E0757B68302E4BC2000238C7 /* Preview Assets.xcassets */; };
@@ -51,6 +64,16 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A10000000000000000000011 /* AudioSpeechTranscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSpeechTranscriber.swift; sourceTree = "<group>"; };
+		A10000000000000000000012 /* TelemetryEvidenceLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryEvidenceLoader.swift; sourceTree = "<group>"; };
+		A10000000000000000000015 /* TuningAdvisorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TuningAdvisorViewModel.swift; sourceTree = "<group>"; };
+		A10000000000000000000018 /* SpeechResponseSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechResponseSynthesizer.swift; sourceTree = "<group>"; };
+		A10000000000000000000019 /* TuningResponseFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TuningResponseFormatter.swift; sourceTree = "<group>"; };
+		A1000000000000000000001A /* TuningAdvisorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TuningAdvisorView.swift; sourceTree = "<group>"; };
+		A1000000000000000000001C /* KeychainCredentialProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainCredentialProvider.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* AppCompositionRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCompositionRoot.swift; sourceTree = "<group>"; };
+		A30000000000000000000002 /* VoiceAudioBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAudioBridge.swift; sourceTree = "<group>"; };
+		A30000000000000000000004 /* GeminiLiveAudioFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiLiveAudioFormat.swift; sourceTree = "<group>"; };
 		E0757B5E302E4BBF000238C7 /* RaceEngineer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RaceEngineer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E0757B61302E4BBF000238C7 /* RaceEngineerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceEngineerApp.swift; sourceTree = "<group>"; };
 		E0757B65302E4BC2000238C7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -86,6 +109,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				E0889D323033E0780081D8DA /* TelemetryKit in Frameworks */,
+				A10000000000000000000003 /* CarPerformanceTuningKit in Frameworks */,
+				A20000000000000000000002 /* RaceEngineerAIShared in Frameworks */,
+				A20000000000000000000003 /* RaceEngineerAIProvidersGemini in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -106,6 +132,53 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A10000000000000000000010 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000011 /* AudioSpeechTranscriber.swift */,
+				A10000000000000000000012 /* TelemetryEvidenceLoader.swift */,
+				A10000000000000000000018 /* SpeechResponseSynthesizer.swift */,
+				A1000000000000000000001C /* KeychainCredentialProvider.swift */,
+				A20000000000000000000004 /* AppCompositionRoot.swift */,
+				A30000000000000000000002 /* VoiceAudioBridge.swift */,
+				A30000000000000000000004 /* GeminiLiveAudioFormat.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000016 /* Tuning */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000017 /* ViewModels */,
+				A10000000000000000000019 /* TuningResponseFormatter.swift */,
+				A1000000000000000000001B /* Views */,
+			);
+			path = Tuning;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000017 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000015 /* TuningAdvisorViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000001B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A1000000000000000000001A /* TuningAdvisorView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E015EC323040A8FF00BE6AC5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		E0757B55302E4BBE000238C7 = {
 			isa = PBXGroup;
 			children = (
@@ -113,6 +186,7 @@
 				E0757B71302E4BC3000238C7 /* RaceEngineerTests */,
 				E0757B7B302E4BC3000238C7 /* RaceEngineerUITests */,
 				E0757B5F302E4BBF000238C7 /* Products */,
+				E015EC323040A8FF00BE6AC5 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -130,6 +204,7 @@
 			isa = PBXGroup;
 			children = (
 				E08B7883302FA0FF00AA3660 /* Info.plist */,
+				A10000000000000000000010 /* Services */,
 				E08B787B302F92EC00AA3660 /* UI */,
 				E0757B61302E4BBF000238C7 /* RaceEngineerApp.swift */,
 				E0757B65302E4BC2000238C7 /* Assets.xcassets */,
@@ -236,6 +311,7 @@
 				E08B78AE302FA30000AA3660 /* Connection */,
 				E08B78AF302FA30000AA3660 /* Dashboard */,
 				E08B78B6302FA40000AA3660 /* SessionLogs */,
+				A10000000000000000000016 /* Tuning */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -293,6 +369,9 @@
 			name = RaceEngineer;
 			packageProductDependencies = (
 				E0889D313033E0780081D8DA /* TelemetryKit */,
+				A10000000000000000000013 /* CarPerformanceTuningKit */,
+				A20000000000000000000006 /* RaceEngineerAIShared */,
+				A20000000000000000000007 /* RaceEngineerAIProvidersGemini */,
 			);
 			productName = RaceEngineer;
 			productReference = E0757B5E302E4BBF000238C7 /* RaceEngineer.app */;
@@ -368,6 +447,8 @@
 			mainGroup = E0757B55302E4BBE000238C7;
 			packageReferences = (
 				E0889D303033E0780081D8DA /* XCLocalSwiftPackageReference "Packages/TelemetryKit" */,
+				A10000000000000000000014 /* XCLocalSwiftPackageReference "Packages/CarPerformanceTuningKit" */,
+				A20000000000000000000005 /* XCLocalSwiftPackageReference "../RaceEngineerAI" */,
 			);
 			productRefGroup = E0757B5F302E4BBF000238C7 /* Products */;
 			projectDirPath = "";
@@ -429,6 +510,16 @@
 				E08B78B1302FA40000AA3660 /* SessionLogListView.swift in Sources */,
 				E08B78B3302FA40000AA3660 /* SessionDetailView.swift in Sources */,
 				E08B78B5302FA40000AA3660 /* SessionSummaryCardView.swift in Sources */,
+				A10000000000000000000001 /* AudioSpeechTranscriber.swift in Sources */,
+				A10000000000000000000002 /* TelemetryEvidenceLoader.swift in Sources */,
+				A10000000000000000000004 /* TuningAdvisorViewModel.swift in Sources */,
+				A10000000000000000000005 /* SpeechResponseSynthesizer.swift in Sources */,
+				A10000000000000000000008 /* KeychainCredentialProvider.swift in Sources */,
+				A20000000000000000000001 /* AppCompositionRoot.swift in Sources */,
+				A30000000000000000000001 /* VoiceAudioBridge.swift in Sources */,
+				A30000000000000000000005 /* GeminiLiveAudioFormat.swift in Sources */,
+				A10000000000000000000006 /* TuningResponseFormatter.swift in Sources */,
+				A10000000000000000000007 /* TuningAdvisorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -595,10 +686,12 @@
 				DEVELOPMENT_TEAM = M55VZ4G9F3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = RaceEngineer/Info.plist;
+				INFOPLIST_FILE = "RaceEngineer/Info-Debug.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "RaceEngineer needs local network access to receive telemetry data from your PlayStation 5";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "RaceEngineer uses your local network to receive telemetry and connect to your development voice proxy.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "RaceEngineer uses the microphone for voice tuning questions";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "RaceEngineer uses speech recognition to transcribe tuning questions";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -632,6 +725,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "RaceEngineer needs local network access to receive telemetry data from your PlayStation 5";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "RaceEngineer uses the microphone for voice tuning questions";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "RaceEngineer uses speech recognition to transcribe tuning questions";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -768,6 +863,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		A10000000000000000000014 /* XCLocalSwiftPackageReference "Packages/CarPerformanceTuningKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CarPerformanceTuningKit;
+		};
+		A20000000000000000000005 /* XCLocalSwiftPackageReference "../RaceEngineerAI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../RaceEngineerAI;
+		};
 		E0889D303033E0780081D8DA /* XCLocalSwiftPackageReference "Packages/TelemetryKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/TelemetryKit;
@@ -775,6 +878,21 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		A10000000000000000000013 /* CarPerformanceTuningKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000014 /* XCLocalSwiftPackageReference "Packages/CarPerformanceTuningKit" */;
+			productName = CarPerformanceTuningKit;
+		};
+		A20000000000000000000006 /* RaceEngineerAIShared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A20000000000000000000005 /* XCLocalSwiftPackageReference "../RaceEngineerAI" */;
+			productName = RaceEngineerAIShared;
+		};
+		A20000000000000000000007 /* RaceEngineerAIProvidersGemini */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A20000000000000000000005 /* XCLocalSwiftPackageReference "../RaceEngineerAI" */;
+			productName = RaceEngineerAIProvidersGemini;
+		};
 		E0889D313033E0780081D8DA /* TelemetryKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = TelemetryKit;
